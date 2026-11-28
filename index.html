@@ -20,6 +20,8 @@
         input[type=range] { -webkit-appearance: none; background: transparent; }
         input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 12px; width: 12px; border-radius: 50%; background: #00ff88; cursor: pointer; margin-top: -4px; }
         input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 4px; cursor: pointer; background: #374151; border-radius: 2px; }
+        input, select, textarea { background: #111827; border: 1px solid #374151; color: white; }
+        input:focus, select:focus, textarea:focus { border-color: #00ff88; outline: none; }
     </style>
 </head>
 <body>
@@ -117,7 +119,7 @@
         </div>
     </section>
 
-    <!-- NEW: Beat Marketplace Section -->
+    <!-- Beat Marketplace Section -->
     <section class="py-16 px-4 bg-black">
         <div class="max-w-6xl mx-auto">
             <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
@@ -262,6 +264,49 @@
                     </div>
                     <span class="text-sm text-gray-400">4:12</span>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW: Artist Registration Form -->
+    <section class="py-16 px-4 bg-black">
+        <div class="max-w-2xl mx-auto">
+            <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
+                <span class="w-2 h-8 bg-neon rounded-full"></span>
+                <span data-en="Join ZemaFlow" data-am="ZemaFlowን ይቀላቀሉ">Join ZemaFlow</span>
+            </h2>
+            <div class="bg-gray-900 border border-gray-800 rounded-2xl p-8">
+                <p class="text-gray-400 mb-6" data-en="Are you an artist or producer? Fill out the form below to start selling your music and beats." data-am="አርቲስት ወይም ፕሮዲውሰር ነዎት? ሙዚቃዎን እና ቢቶችዎን መሸጥ ለመጀመር ከዚህ በታች ያለውን ቅጽ ይሙሉ።">Are you an artist or producer? Fill out the form below to start selling your music and beats.</p>
+                
+                <form onsubmit="event.preventDefault(); alert('Thank you! We will contact you soon.');">
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-300 mb-2" data-en="Stage Name" data-am="የመድረክ ስም">Stage Name</label>
+                        <input type="text" class="w-full px-4 py-2 rounded-lg" required>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-300 mb-2" data-en="Email Address" data-am="የኢሜይል አድራሻ">Email Address</label>
+                        <input type="email" class="w-full px-4 py-2 rounded-lg" required>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-300 mb-2" data-en="Genre" data-am="ዘፈን አይነት">Genre</label>
+                        <select class="w-full px-4 py-2 rounded-lg">
+                            <option>Drill</option>
+                            <option>Trap</option>
+                            <option>Hip-Hop</option>
+                            <option>R&B</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-300 mb-2" data-en="Short Bio" data-am="አጭር መግለጫ">Short Bio</label>
+                        <textarea class="w-full px-4 py-2 rounded-lg" rows="4"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="w-full py-3 bg-neon text-black font-bold rounded-lg hover:bg-green-400 transition-all" data-en="Submit Application" data-am="ማመልከቻውን ያስገቡ">Submit Application</button>
+                </form>
             </div>
         </div>
     </section>
