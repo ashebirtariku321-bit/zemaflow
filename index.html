@@ -22,6 +22,7 @@
         input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 4px; cursor: pointer; background: #374151; border-radius: 2px; }
         input, select, textarea { background: #111827; border: 1px solid #374151; color: white; }
         input:focus, select:focus, textarea:focus { border-color: #00ff88; outline: none; }
+        .cart-badge { position: absolute; top: -8px; right: -8px; background: #ff0000; color: white; border-radius: 50%; width: 20px; height: 20px; font-size: 12px; display: flex; align-items: center; justify-content: center; font-weight: bold; }
     </style>
 </head>
 <body>
@@ -34,6 +35,10 @@
                 <button onclick="toggleLang()" class="px-3 py-1.5 border border-gray-600 rounded-full hover:border-neon text-sm">🌐 <span id="lang-btn">አማ</span></button>
                 <button class="hidden md:block px-4 py-2 border border-gray-600 rounded-full hover:border-neon text-sm" data-en="Log In" data-am="ግባ">Log In</button>
                 <button class="px-4 py-2 bg-neon text-black font-bold rounded-full hover:bg-green-400 text-sm" data-en="Sign Up" data-am="ተመዝገብ">Sign Up</button>
+                <!-- NEW: Cart Button -->
+                <button onclick="toggleCart()" class="relative px-3 py-2 border border-gray-600 rounded-full hover:border-neon text-sm">
+                    🛒 <span id="cart-count" class="cart-badge">0</span>
+                </button>
             </div>
         </div>
     </nav>
@@ -127,7 +132,7 @@
                 <span data-en="Beat Marketplace" data-am="የቢት ገበያ">Beat Marketplace</span>
             </h2>
             
-            <!-- NEW: Search Bar -->
+            <!-- Search Bar -->
             <div class="mb-8">
                 <input type="text" id="beat-search" onkeyup="filterBeats()" placeholder="Search beats by name or producer..." class="w-full px-4 py-3 rounded-lg text-white" data-en-placeholder="Search beats by name or producer..." data-am-placeholder="ቢት በስም ወይም በፕሮዲውሰር ፈልግ...">
             </div>
@@ -190,7 +195,7 @@
         </div>
     </section>
 
-    <!-- Merch Store Section -->
+    <!-- Merch Store Section with Cart Functionality -->
     <section class="py-16 px-4 bg-gray-900/30">
         <div class="max-w-6xl mx-auto">
             <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
@@ -206,7 +211,7 @@
                         <p class="text-sm text-gray-400 mb-3" data-en="Premium cotton hoodie with neon logo." data-am="ከፍተኛ ጥራት ያለው የጥጥ ሁዲ ከኒዮን ሎጎ ጋር።">Premium cotton hoodie with neon logo.</p>
                         <div class="flex items-center justify-between">
                             <span class="text-neon font-bold text-xl">1,500 ETB</span>
-                            <button class="px-4 py-2 bg-neon text-black font-bold rounded-lg hover:bg-green-400 transition-all text-sm" data-en="Add to Cart" data-am="ወደ ጋሪ ጨምር">Add to Cart</button>
+                            <button onclick="addToCart('ZemaFlow Hoodie', 1500)" class="px-4 py-2 bg-neon text-black font-bold rounded-lg hover:bg-green-400 transition-all text-sm" data-en="Add to Cart" data-am="ወደ ጋሪ ጨምር">Add to Cart</button>
                         </div>
                     </div>
                 </div>
@@ -219,7 +224,7 @@
                         <p class="text-sm text-gray-400 mb-3" data-en="Adjustable cap with embroidered logo." data-am="የሚስተካከል ኮፍያ ከተቀረጸ ሎጎ ጋር።">Adjustable cap with embroidered logo.</p>
                         <div class="flex items-center justify-between">
                             <span class="text-neon font-bold text-xl">800 ETB</span>
-                            <button class="px-4 py-2 bg-neon text-black font-bold rounded-lg hover:bg-green-400 transition-all text-sm" data-en="Add to Cart" data-am="ወደ ጋሪ ጨምር">Add to Cart</button>
+                            <button onclick="addToCart('Drill Snapback Cap', 800)" class="px-4 py-2 bg-neon text-black font-bold rounded-lg hover:bg-green-400 transition-all text-sm" data-en="Add to Cart" data-am="ወደ ጋሪ ጨምር">Add to Cart</button>
                         </div>
                     </div>
                 </div>
@@ -232,7 +237,7 @@
                         <p class="text-sm text-gray-400 mb-3" data-en="Durable backpack for studio and travel." data-am="ለስቱዲዮ እና ጉዞ የሚያገለግል ጠንካራ ቦርሳ።">Durable backpack for studio and travel.</p>
                         <div class="flex items-center justify-between">
                             <span class="text-neon font-bold text-xl">2,000 ETB</span>
-                            <button class="px-4 py-2 bg-neon text-black font-bold rounded-lg hover:bg-green-400 transition-all text-sm" data-en="Add to Cart" data-am="ወደ ጋሪ ጨምር">Add to Cart</button>
+                            <button onclick="addToCart('Artist Backpack', 2000)" class="px-4 py-2 bg-neon text-black font-bold rounded-lg hover:bg-green-400 transition-all text-sm" data-en="Add to Cart" data-am="ወደ ጋሪ ጨምር">Add to Cart</button>
                         </div>
                     </div>
                 </div>
@@ -390,6 +395,26 @@
         <div class="text-center text-gray-600 text-sm mt-10">© 2024 ZemaFlow. <span data-en="All rights reserved." data-am="መብቱ በህግ የተጠበቀ ነው።">All rights reserved.</span></div>
     </footer>
 
+    <!-- NEW: Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-gray-900 border border-gray-800 rounded-2xl max-w-md w-full p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-neon" data-en="Your Cart" data-am="የእርስዎ ጋሪ">Your Cart</h3>
+                <button onclick="toggleCart()" class="text-gray-400 hover:text-white text-2xl">✕</button>
+            </div>
+            <div id="cart-items" class="space-y-4 mb-6 max-h-64 overflow-y-auto">
+                <p class="text-gray-400 text-center" data-en="Your cart is empty." data-am="ጋሪዎ ባዶ ነው።">Your cart is empty.</p>
+            </div>
+            <div class="border-t border-gray-800 pt-4">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-lg font-bold" data-en="Total:" data-am="ጠቅላላ፡">Total:</span>
+                    <span id="cart-total" class="text-2xl font-bold text-neon">0 ETB</span>
+                </div>
+                <button onclick="checkout()" class="w-full py-3 bg-neon text-black font-bold rounded-lg hover:bg-green-400 transition-all" data-en="Checkout" data-am="ክፍያ">Checkout</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         // Language Toggle
         let currentLang = localStorage.getItem('zemaflow-lang') || 'en';
@@ -401,7 +426,7 @@
         function toggleLang() { currentLang = currentLang === 'en' ? 'am' : 'en'; updateLanguage(); }
         updateLanguage();
 
-        // NEW: Search Logic
+        // Search Logic
         function filterBeats() {
             let input = document.getElementById('beat-search').value.toLowerCase();
             let cards = document.getElementsByClassName('beat-item');
@@ -410,6 +435,66 @@
                 cards[i].style.display = text.includes(input) ? 'block' : 'none';
             }
         }
+
+        // NEW: Cart Logic (Security First & High Traffic - uses localStorage)
+        let cart = JSON.parse(localStorage.getItem('zemaflow-cart')) || [];
+        
+        function updateCartUI() {
+            document.getElementById('cart-count').textContent = cart.length;
+            const cartItemsDiv = document.getElementById('cart-items');
+            const cartTotalSpan = document.getElementById('cart-total');
+            
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = `<p class="text-gray-400 text-center" data-en="Your cart is empty." data-am="ጋሪዎ ባዶ ነው።">${currentLang === 'en' ? 'Your cart is empty.' : 'ጋሪዎ ባዶ ነው።'}</p>`;
+                cartTotalSpan.textContent = '0 ETB';
+                return;
+            }
+            
+            let html = '';
+            let total = 0;
+            cart.forEach((item, index) => {
+                total += item.price;
+                html += `
+                    <div class="flex justify-between items-center bg-gray-800 p-3 rounded-lg">
+                        <div>
+                            <p class="font-semibold">${item.name}</p>
+                            <p class="text-sm text-neon">${item.price} ETB</p>
+                        </div>
+                        <button onclick="removeFromCart(${index})" class="text-red-500 hover:text-red-400">🗑️</button>
+                    </div>
+                `;
+            });
+            
+            cartItemsDiv.innerHTML = html;
+            cartTotalSpan.textContent = `${total.toLocaleString()} ETB`;
+            localStorage.setItem('zemaflow-cart', JSON.stringify(cart));
+        }
+        
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCartUI();
+            alert(`${name} added to cart!`);
+        }
+        
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+        
+        function toggleCart() {
+            const modal = document.getElementById('cart-modal');
+            modal.classList.toggle('hidden');
+        }
+        
+        function checkout() {
+            if (cart.length === 0) {
+                alert(currentLang === 'en' ? 'Your cart is empty!' : 'ጋሪዎ ባዶ ነው!');
+                return;
+            }
+            alert(currentLang === 'en' ? 'Checkout feature coming soon! Thank you for shopping.' : 'የክፍያ ባህሪ በቅርቡ ይመጣል! ለግዢዎ እናመሰግናለን።');
+        }
+        
+        updateCartUI();
 
         // Audio Player Logic
         const audio = document.getElementById('audio-player');
