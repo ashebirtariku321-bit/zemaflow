@@ -31,20 +31,39 @@
     <nav class="bg-gray-900/95 backdrop-blur-md border-b border-gray-800 sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
             <div class="text-2xl font-extrabold text-neon tracking-tighter">ZemaFlow</div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#home" class="hover:text-neon transition-colors">Home</a>
+                <a href="#beats" class="hover:text-neon transition-colors">Beats</a>
+                <a href="#merch" class="hover:text-neon transition-colors">Merch</a>
+                <a href="#videos" class="hover:text-neon transition-colors">Videos</a>
+            </div>
+
             <div class="flex items-center space-x-3">
                 <button onclick="toggleLang()" class="px-3 py-1.5 border border-gray-600 rounded-full hover:border-neon text-sm">🌐 <span id="lang-btn">አማ</span></button>
-                <button class="hidden md:block px-4 py-2 border border-gray-600 rounded-full hover:border-neon text-sm" data-en="Log In" data-am="ግባ">Log In</button>
-                <button class="px-4 py-2 bg-neon text-black font-bold rounded-full hover:bg-green-400 text-sm" data-en="Sign Up" data-am="ተመዝገብ">Sign Up</button>
-                <!-- NEW: Cart Button -->
+                <button class="hidden md:block px-4 py-2 border border-gray-600 rounded-full hover:border-neon text-sm">Log In</button>
+                <button class="px-4 py-2 bg-neon text-black font-bold rounded-full hover:bg-green-400 text-sm">Sign Up</button>
                 <button onclick="toggleCart()" class="relative px-3 py-2 border border-gray-600 rounded-full hover:border-neon text-sm">
                     🛒 <span id="cart-count" class="cart-badge">0</span>
                 </button>
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden px-3 py-2 border border-gray-600 rounded-full text-sm">☰</button>
             </div>
+        </div>
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-900 border-t border-gray-800 px-4 py-4 space-y-3">
+            <a href="#home" class="block hover:text-neon">Home</a>
+            <a href="#beats" class="block hover:text-neon">Beats</a>
+            <a href="#merch" class="block hover:text-neon">Merch</a>
+            <a href="#videos" class="block hover:text-neon">Videos</a>
+            <button class="w-full px-4 py-2 border border-gray-600 rounded-full text-sm">Log In</button>
+            <button class="w-full px-4 py-2 bg-neon text-black font-bold rounded-full text-sm">Sign Up</button>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section class="relative bg-gradient-to-b from-gray-900 via-black to-black py-20 px-4 overflow-hidden">
+    <section id="home" class="relative bg-gradient-to-b from-gray-900 via-black to-black py-20 px-4 overflow-hidden">
         <div class="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-neon opacity-10 blur-[100px] rounded-full"></div>
         <div class="relative max-w-4xl mx-auto text-center z-10">
             <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">
@@ -92,7 +111,6 @@
                 <span class="w-2 h-8 bg-neon rounded-full"></span>
                 <span data-en="Featured Artists" data-am="ተመራጭ አርቲስቶች">Featured Artists</span>
             </h2>
-            
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 <div class="bg-black border border-gray-800 rounded-2xl overflow-hidden hover:border-neon transition-all group">
                     <div class="h-48 bg-gradient-to-br from-purple-900 to-black flex items-center justify-center text-6xl font-bold text-gray-700 group-hover:text-neon transition-colors">AD</div>
@@ -102,7 +120,6 @@
                         <button class="w-full py-2 border border-gray-700 rounded-lg text-sm font-semibold hover:bg-neon hover:text-black hover:border-neon transition-all" data-en="View Profile" data-am="ፕሮፋይል ይመልከቱ">View Profile</button>
                     </div>
                 </div>
-
                 <div class="bg-black border border-gray-800 rounded-2xl overflow-hidden hover:border-neon transition-all group">
                     <div class="h-48 bg-gradient-to-br from-blue-900 to-black flex items-center justify-center text-6xl font-bold text-gray-700 group-hover:text-neon transition-colors">ET</div>
                     <div class="p-6">
@@ -111,7 +128,6 @@
                         <button class="w-full py-2 border border-gray-700 rounded-lg text-sm font-semibold hover:bg-neon hover:text-black hover:border-neon transition-all" data-en="View Profile" data-am="ፕሮፋይል ይመልከቱ">View Profile</button>
                     </div>
                 </div>
-
                 <div class="bg-black border border-gray-800 rounded-2xl overflow-hidden hover:border-neon transition-all group">
                     <div class="h-48 bg-gradient-to-br from-red-900 to-black flex items-center justify-center text-6xl font-bold text-gray-700 group-hover:text-neon transition-colors">ZM</div>
                     <div class="p-6">
@@ -125,20 +141,16 @@
     </section>
 
     <!-- Beat Marketplace Section with Search -->
-    <section class="py-16 px-4 bg-black">
+    <section id="beats" class="py-16 px-4 bg-black">
         <div class="max-w-6xl mx-auto">
             <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
                 <span class="w-2 h-8 bg-neon rounded-full"></span>
                 <span data-en="Beat Marketplace" data-am="የቢት ገበያ">Beat Marketplace</span>
             </h2>
-            
-            <!-- Search Bar -->
             <div class="mb-8">
                 <input type="text" id="beat-search" onkeyup="filterBeats()" placeholder="Search beats by name or producer..." class="w-full px-4 py-3 rounded-lg text-white" data-en-placeholder="Search beats by name or producer..." data-am-placeholder="ቢት በስም ወይም በፕሮዲውሰር ፈልግ...">
             </div>
-
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="beat-grid">
-                <!-- Beat 1 -->
                 <div class="beat-item bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden hover:border-neon transition-all">
                     <div class="aspect-video bg-gradient-to-br from-purple-900 to-black flex items-center justify-center text-4xl">🎹</div>
                     <div class="p-6">
@@ -155,8 +167,6 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- Beat 2 -->
                 <div class="beat-item bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden hover:border-neon transition-all">
                     <div class="aspect-video bg-gradient-to-br from-blue-900 to-black flex items-center justify-center text-4xl">🎹</div>
                     <div class="p-6">
@@ -173,8 +183,6 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- Beat 3 -->
                 <div class="beat-item bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden hover:border-neon transition-all">
                     <div class="aspect-video bg-gradient-to-br from-red-900 to-black flex items-center justify-center text-4xl">🎹</div>
                     <div class="p-6">
@@ -195,15 +203,14 @@
         </div>
     </section>
 
-    <!-- Merch Store Section with Cart Functionality -->
-    <section class="py-16 px-4 bg-gray-900/30">
+    <!-- Merch Store Section -->
+    <section id="merch" class="py-16 px-4 bg-gray-900/30">
         <div class="max-w-6xl mx-auto">
             <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
                 <span class="w-2 h-8 bg-neon rounded-full"></span>
                 <span data-en="Official Merch" data-am="ኦፊሴላዊ ሜርች">Official Merch</span>
             </h2>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Merch 1 -->
                 <div class="bg-black border border-gray-800 rounded-2xl overflow-hidden hover:border-neon transition-all">
                     <div class="aspect-video bg-gradient-to-br from-green-900 to-black flex items-center justify-center text-6xl">👕</div>
                     <div class="p-6">
@@ -215,8 +222,6 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- Merch 2 -->
                 <div class="bg-black border border-gray-800 rounded-2xl overflow-hidden hover:border-neon transition-all">
                     <div class="aspect-video bg-gradient-to-br from-blue-900 to-black flex items-center justify-center text-6xl">🧢</div>
                     <div class="p-6">
@@ -228,8 +233,6 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- Merch 3 -->
                 <div class="bg-black border border-gray-800 rounded-2xl overflow-hidden hover:border-neon transition-all">
                     <div class="aspect-video bg-gradient-to-br from-red-900 to-black flex items-center justify-center text-6xl">🎒</div>
                     <div class="p-6">
@@ -246,7 +249,7 @@
     </section>
 
     <!-- Video Section -->
-    <section class="py-16 px-4 bg-black">
+    <section id="videos" class="py-16 px-4 bg-black">
         <div class="max-w-6xl mx-auto">
             <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
                 <span class="w-2 h-8 bg-neon rounded-full"></span>
@@ -282,7 +285,6 @@
                 <span class="w-2 h-8 bg-neon rounded-full"></span>
                 <span data-en="Trending Tracks" data-am="አሁን የሚወደዱ ሙዚቃዎች">Trending Tracks</span>
             </h2>
-            
             <div class="bg-black border border-gray-800 rounded-2xl p-6 shadow-2xl">
                 <div class="flex items-center gap-4 mb-6">
                     <div class="w-16 h-16 bg-gradient-to-br from-neon to-green-900 rounded-lg flex items-center justify-center text-2xl">🎵</div>
@@ -294,16 +296,13 @@
                         <svg id="play-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
                     </button>
                 </div>
-                
                 <div class="flex items-center gap-3 text-xs text-gray-400 mb-4">
                     <span id="current-time">0:00</span>
                     <input type="range" id="progress-bar" value="0" max="100" class="w-full" oninput="seekAudio()">
                     <span id="duration">0:00</span>
                 </div>
-                
                 <audio id="audio-player" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
             </div>
-
             <div class="mt-6 space-y-3">
                 <div onclick="loadTrack('Addis Drill Anthem', 'ZemaFlow Artist', 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3')" class="flex items-center justify-between p-4 bg-gray-900 border border-gray-800 rounded-xl hover:border-neon cursor-pointer transition-all">
                     <div class="flex items-center gap-3">
@@ -329,7 +328,7 @@
         </div>
     </section>
 
-    <!-- Artist Registration Form -->
+    <!-- NEW: Artist/Producer/Audience Registration Form -->
     <section class="py-16 px-4 bg-black">
         <div class="max-w-2xl mx-auto">
             <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
@@ -337,11 +336,21 @@
                 <span data-en="Join ZemaFlow" data-am="ZemaFlowን ይቀላቀሉ">Join ZemaFlow</span>
             </h2>
             <div class="bg-gray-900 border border-gray-800 rounded-2xl p-8">
-                <p class="text-gray-400 mb-6" data-en="Are you an artist or producer? Fill out the form below to start selling your music and beats." data-am="አርቲስት ወይም ፕሮዲውሰር ነዎት? ሙዚቃዎን እና ቢቶችዎን መሸጥ ለመጀመር ከዚህ በታች ያለውን ቅጽ ይሙሉ።">Are you an artist or producer? Fill out the form below to start selling your music and beats.</p>
+                <p class="text-gray-400 mb-6" data-en="Choose your role and start your journey." data-am="ሚናዎን ይምረጡ እና ጉዞዎን ይጀምሩ።">Choose your role and start your journey.</p>
                 
-                <form onsubmit="event.preventDefault(); alert('Thank you! We will contact you soon.');">
+                <form onsubmit="event.preventDefault(); alert('Registration logic will be handled by the real backend!');">
+                    <!-- NEW: Role Selector -->
                     <div class="mb-4">
-                        <label class="block text-sm font-medium text-gray-300 mb-2" data-en="Stage Name" data-am="የመድረክ ስም">Stage Name</label>
+                        <label class="block text-sm font-medium text-gray-300 mb-2" data-en="I want to join as:" data-am="እንደ ምን መመዝገብ እፈልጋለሁ?">I want to join as:</label>
+                        <select class="w-full px-4 py-2 rounded-lg" required>
+                            <option value="audience" data-en="Audience (Listener/Buyer)" data-am="ተመልካች (አድማጭ/ገዢ)">Audience (Listener/Buyer)</option>
+                            <option value="artist" data-en="Artist (Singer/Rapper)" data-am="አርቲስት (ዘፋኝ/ራፐር)">Artist (Singer/Rapper)</option>
+                            <option value="producer" data-en="Producer (Beatmaker)" data-am="ፕሮዲውሰር (ቢት ሰሪ)">Producer (Beatmaker)</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-300 mb-2" data-en="Stage Name / Username" data-am="የመድረክ ስም / የተጠቃሚ ስም">Stage Name / Username</label>
                         <input type="text" class="w-full px-4 py-2 rounded-lg" required>
                     </div>
                     
@@ -351,22 +360,11 @@
                     </div>
                     
                     <div class="mb-4">
-                        <label class="block text-sm font-medium text-gray-300 mb-2" data-en="Genre" data-am="ዘፈን አይነት">Genre</label>
-                        <select class="w-full px-4 py-2 rounded-lg">
-                            <option>Drill</option>
-                            <option>Trap</option>
-                            <option>Hip-Hop</option>
-                            <option>R&B</option>
-                            <option>Other</option>
-                        </select>
+                        <label class="block text-sm font-medium text-gray-300 mb-2" data-en="Password" data-am="የይለፍ ቃል">Password</label>
+                        <input type="password" class="w-full px-4 py-2 rounded-lg" required>
                     </div>
                     
-                    <div class="mb-6">
-                        <label class="block text-sm font-medium text-gray-300 mb-2" data-en="Short Bio" data-am="አጭር መግለጫ">Short Bio</label>
-                        <textarea class="w-full px-4 py-2 rounded-lg" rows="4"></textarea>
-                    </div>
-                    
-                    <button type="submit" class="w-full py-3 bg-neon text-black font-bold rounded-lg hover:bg-green-400 transition-all" data-en="Submit Application" data-am="ማመልከቻውን ያስገቡ">Submit Application</button>
+                    <button type="submit" class="w-full py-3 bg-neon text-black font-bold rounded-lg hover:bg-green-400 transition-all" data-en="Create Account" data-am="አካውንት ይክፈቱ">Create Account</button>
                 </form>
             </div>
         </div>
@@ -395,7 +393,7 @@
         <div class="text-center text-gray-600 text-sm mt-10">© 2024 ZemaFlow. <span data-en="All rights reserved." data-am="መብቱ በህግ የተጠበቀ ነው።">All rights reserved.</span></div>
     </footer>
 
-    <!-- NEW: Cart Modal -->
+    <!-- Cart Modal -->
     <div id="cart-modal" class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-4">
         <div class="bg-gray-900 border border-gray-800 rounded-2xl max-w-md w-full p-6">
             <div class="flex justify-between items-center mb-6">
@@ -426,6 +424,11 @@
         function toggleLang() { currentLang = currentLang === 'en' ? 'am' : 'en'; updateLanguage(); }
         updateLanguage();
 
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
         // Search Logic
         function filterBeats() {
             let input = document.getElementById('beat-search').value.toLowerCase();
@@ -436,64 +439,31 @@
             }
         }
 
-        // NEW: Cart Logic (Security First & High Traffic - uses localStorage)
+        // Cart Logic
         let cart = JSON.parse(localStorage.getItem('zemaflow-cart')) || [];
-        
         function updateCartUI() {
             document.getElementById('cart-count').textContent = cart.length;
             const cartItemsDiv = document.getElementById('cart-items');
             const cartTotalSpan = document.getElementById('cart-total');
-            
             if (cart.length === 0) {
-                cartItemsDiv.innerHTML = `<p class="text-gray-400 text-center" data-en="Your cart is empty." data-am="ጋሪዎ ባዶ ነው።">${currentLang === 'en' ? 'Your cart is empty.' : 'ጋሪዎ ባዶ ነው።'}</p>`;
+                cartItemsDiv.innerHTML = `<p class="text-gray-400 text-center">${currentLang === 'en' ? 'Your cart is empty.' : 'ጋሪዎ ባዶ ነው።'}</p>`;
                 cartTotalSpan.textContent = '0 ETB';
                 return;
             }
-            
             let html = '';
             let total = 0;
             cart.forEach((item, index) => {
                 total += item.price;
-                html += `
-                    <div class="flex justify-between items-center bg-gray-800 p-3 rounded-lg">
-                        <div>
-                            <p class="font-semibold">${item.name}</p>
-                            <p class="text-sm text-neon">${item.price} ETB</p>
-                        </div>
-                        <button onclick="removeFromCart(${index})" class="text-red-500 hover:text-red-400">🗑️</button>
-                    </div>
-                `;
+                html += `<div class="flex justify-between items-center bg-gray-800 p-3 rounded-lg"><div><p class="font-semibold">${item.name}</p><p class="text-sm text-neon">${item.price} ETB</p></div><button onclick="removeFromCart(${index})" class="text-red-500 hover:text-red-400">🗑️</button></div>`;
             });
-            
             cartItemsDiv.innerHTML = html;
             cartTotalSpan.textContent = `${total.toLocaleString()} ETB`;
             localStorage.setItem('zemaflow-cart', JSON.stringify(cart));
         }
-        
-        function addToCart(name, price) {
-            cart.push({ name, price });
-            updateCartUI();
-            alert(`${name} added to cart!`);
-        }
-        
-        function removeFromCart(index) {
-            cart.splice(index, 1);
-            updateCartUI();
-        }
-        
-        function toggleCart() {
-            const modal = document.getElementById('cart-modal');
-            modal.classList.toggle('hidden');
-        }
-        
-        function checkout() {
-            if (cart.length === 0) {
-                alert(currentLang === 'en' ? 'Your cart is empty!' : 'ጋሪዎ ባዶ ነው!');
-                return;
-            }
-            alert(currentLang === 'en' ? 'Checkout feature coming soon! Thank you for shopping.' : 'የክፍያ ባህሪ በቅርቡ ይመጣል! ለግዢዎ እናመሰግናለን።');
-        }
-        
+        function addToCart(name, price) { cart.push({ name, price }); updateCartUI(); alert(`${name} added to cart!`); }
+        function removeFromCart(index) { cart.splice(index, 1); updateCartUI(); }
+        function toggleCart() { document.getElementById('cart-modal').classList.toggle('hidden'); }
+        function checkout() { alert(currentLang === 'en' ? 'Checkout feature coming soon!' : 'የክፍያ ባህሪ በቅርቡ ይመጣል!'); }
         updateCartUI();
 
         // Audio Player Logic
@@ -502,20 +472,16 @@
         const progressBar = document.getElementById('progress-bar');
         const currentTimeEl = document.getElementById('current-time');
         const durationEl = document.getElementById('duration');
-
         function togglePlay() {
             if (audio.paused) { audio.play(); playIcon.innerHTML = '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>'; } 
             else { audio.pause(); playIcon.innerHTML = '<polygon points="5 3 19 12 5 21 5 3"></polygon>'; }
         }
-
         function loadTrack(title, artist, src) {
             document.getElementById('track-title').textContent = title;
             document.getElementById('track-artist').textContent = artist;
-            audio.src = src;
-            audio.play();
+            audio.src = src; audio.play();
             playIcon.innerHTML = '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>';
         }
-
         audio.addEventListener('timeupdate', () => {
             if (audio.duration) {
                 progressBar.value = (audio.currentTime / audio.duration) * 100;
@@ -523,7 +489,6 @@
                 durationEl.textContent = formatTime(audio.duration);
             }
         });
-
         function seekAudio() { audio.currentTime = (progressBar.value / 100) * audio.duration; }
         function formatTime(seconds) { const m = Math.floor(seconds / 60); const s = Math.floor(seconds % 60); return `${m}:${s < 10 ? '0' : ''}${s}`; }
     </script>
