@@ -3,494 +3,128 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="ZemaFlow - Ethiopian Drill & Rap Marketplace.">
-    <title>ZemaFlow - Ethiopian Drill & Rap Marketplace</title>
+    <title>ZemaFlow Real AI Voice</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: { neon: '#00ff88', gold: '#ffd700', dark: '#0a0a0a' }
-                }
-            }
-        }
-    </script>
-    <style>
-        body { background: #000; color: white; font-family: system-ui, sans-serif; }
-        input[type=range] { -webkit-appearance: none; background: transparent; }
-        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 12px; width: 12px; border-radius: 50%; background: #00ff88; cursor: pointer; margin-top: -4px; }
-        input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 4px; cursor: pointer; background: #374151; border-radius: 2px; }
-        input, select, textarea { background: #111827; border: 1px solid #374151; color: white; }
-        input:focus, select:focus, textarea:focus { border-color: #00ff88; outline: none; }
-        .cart-badge { position: absolute; top: -8px; right: -8px; background: #ff0000; color: white; border-radius: 50%; width: 20px; height: 20px; font-size: 12px; display: flex; align-items: center; justify-content: center; font-weight: bold; }
-    </style>
 </head>
-<body>
+<body class="bg-black text-white min-h-screen flex flex-col items-center justify-center p-4">
     
-    <!-- Navigation -->
-    <nav class="bg-gray-900/95 backdrop-blur-md border-b border-gray-800 sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-            <div class="text-2xl font-extrabold text-neon tracking-tighter">ZemaFlow</div>
-            
-            <!-- Desktop Menu -->
-            <div class="hidden md:flex items-center space-x-6">
-                <a href="#home" class="hover:text-neon transition-colors">Home</a>
-                <a href="#beats" class="hover:text-neon transition-colors">Beats</a>
-                <a href="#merch" class="hover:text-neon transition-colors">Merch</a>
-                <a href="#videos" class="hover:text-neon transition-colors">Videos</a>
-            </div>
+    <h1 class="text-3xl font-bold text-green-400 mb-2">🎙️ ZemaFlow Real AI</h1>
+    <p class="text-gray-400 mb-6">Ask me ANYTHING! I speak Amharic & English.</p>
 
-            <div class="flex items-center space-x-3">
-                <button onclick="toggleLang()" class="px-3 py-1.5 border border-gray-600 rounded-full hover:border-neon text-sm">🌐 <span id="lang-btn">አማ</span></button>
-                <button class="hidden md:block px-4 py-2 border border-gray-600 rounded-full hover:border-neon text-sm">Log In</button>
-                <button class="px-4 py-2 bg-neon text-black font-bold rounded-full hover:bg-green-400 text-sm">Sign Up</button>
-                <button onclick="toggleCart()" class="relative px-3 py-2 border border-gray-600 rounded-full hover:border-neon text-sm">
-                    🛒 <span id="cart-count" class="cart-badge">0</span>
-                </button>
-                <!-- Mobile Menu Button -->
-                <button onclick="toggleMobileMenu()" class="md:hidden px-3 py-2 border border-gray-600 rounded-full text-sm">☰</button>
-            </div>
-        </div>
-        <!-- Mobile Menu Dropdown -->
-        <div id="mobile-menu" class="hidden md:hidden bg-gray-900 border-t border-gray-800 px-4 py-4 space-y-3">
-            <a href="#home" class="block hover:text-neon">Home</a>
-            <a href="#beats" class="block hover:text-neon">Beats</a>
-            <a href="#merch" class="block hover:text-neon">Merch</a>
-            <a href="#videos" class="block hover:text-neon">Videos</a>
-            <button class="w-full px-4 py-2 border border-gray-600 rounded-full text-sm">Log In</button>
-            <button class="w-full px-4 py-2 bg-neon text-black font-bold rounded-full text-sm">Sign Up</button>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="home" class="relative bg-gradient-to-b from-gray-900 via-black to-black py-20 px-4 overflow-hidden">
-        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-neon opacity-10 blur-[100px] rounded-full"></div>
-        <div class="relative max-w-4xl mx-auto text-center z-10">
-            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">
-                <span data-en="Own the Flow." data-am="ፍሰቱን ተቆጣጠር።">Own the Flow.</span><br>
-                <span class="text-neon" data-en="The Ultimate Ethiopian Drill & Rap Marketplace." data-am="የኢትዮጵያ ድሪል እና ራፕ ገበያ።">The Ultimate Ethiopian Drill & Rap Marketplace.</span>
-            </h1>
-            <p class="text-lg text-gray-400 mb-10 max-w-2xl mx-auto" data-en="Buy exclusive tracks, beats, and official merch directly from your favorite Ethiopian artists." data-am="ከተወዳጅ አርቲስቶችህ ሙዚቃ፣ ቢት እና ኦፊሴላዊ ሜርች በቀጥታ ግዛ።">Buy exclusive tracks, beats, and official merch directly from your favorite Ethiopian artists.</p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <button class="px-8 py-4 bg-neon text-black font-bold rounded-lg hover:bg-green-400 transition-all transform hover:scale-105" data-en="🎵 Explore Music" data-am="🎵 ሙዚቃ አስስ">🎵 Explore Music</button>
-                <button class="px-8 py-4 border-2 border-white text-white font-bold rounded-lg hover:bg-white hover:text-black transition-all" data-en="Start Selling" data-am="መሸጥ ጀምር">Start Selling</button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Featured Categories -->
-    <section class="py-16 px-4 bg-black">
-        <div class="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div class="bg-gray-900 border border-gray-800 p-8 rounded-2xl hover:border-neon hover:-translate-y-2 transition-all cursor-pointer">
-                <div class="text-neon mb-4 text-4xl">🎵</div>
-                <h3 class="text-xl font-bold mb-3" data-en="Music & Tracks" data-am="ሙዚቃ እና ትራኮች">Music & Tracks</h3>
-                <p class="text-gray-400 text-sm" data-en="Buy and download exclusive tracks directly from artists in ETB." data-am="ከአርቲስቶች በቀጥታ በብር አውርድ እና ግዛ።">Buy and download exclusive tracks directly from artists in ETB.</p>
-            </div>
-            <div class="bg-gray-900 border border-gray-800 p-8 rounded-2xl hover:border-neon hover:-translate-y-2 transition-all cursor-pointer">
-                <div class="text-neon mb-4 text-4xl">🎹</div>
-                <h3 class="text-xl font-bold mb-3" data-en="Beat Marketplace" data-am="የቢት ገበያ">Beat Marketplace</h3>
-                <p class="text-gray-400 text-sm" data-en="Producers selling high-quality Ethiopian Drill, Trap, and Hip-Hop instrumentals." data-am="ፕሮዲውሰሮች የሚሸጡት ጥራት ያላቸው ድሪል፣ ትራፕ እና ራፕ ቢቶች።">Producers selling high-quality Ethiopian Drill, Trap, and Hip-Hop instrumentals.</p>
-            </div>
-            <div class="bg-gray-900 border border-gray-800 p-8 rounded-2xl hover:border-neon hover:-translate-y-2 transition-all cursor-pointer">
-                <div class="text-neon mb-4 text-4xl">👕</div>
-                <h3 class="text-xl font-bold mb-3" data-en="Official Merch" data-am="ኦፊሴላዊ ሜርች">Official Merch</h3>
-                <p class="text-gray-400 text-sm" data-en="Get authentic hoodies, hats, and accessories from your favorite artists." data-am="ከተወዳጅ አርቲስቶች ሁዲ፣ ኮፍያ እና አክሰሰሪዎች።">Get authentic hoodies, hats, and accessories from your favorite artists.</p>
-            </div>
-            <div class="bg-gray-900 border border-gray-800 p-8 rounded-2xl hover:border-neon hover:-translate-y-2 transition-all cursor-pointer">
-                <div class="text-neon mb-4 text-4xl">🎥</div>
-                <h3 class="text-xl font-bold mb-3" data-en="Exclusive Videos" data-am="ልዩ ቪዲዮዎች">Exclusive Videos</h3>
-                <p class="text-gray-400 text-sm" data-en="Watch music videos, behind-the-scenes, and live performances." data-am="የሙዚቃ ቪዲዮዎችን፣ የስቱዲዮ ጀርባ እና የቀጥታ ትርኢቶችን ይመልከቱ።">Watch music videos, behind-the-scenes, and live performances.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Featured Artists Section -->
-    <section class="py-16 px-4 bg-gray-900/30">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
-                <span class="w-2 h-8 bg-neon rounded-full"></span>
-                <span data-en="Featured Artists" data-am="ተመራጭ አርቲስቶች">Featured Artists</span>
-            </h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="bg-black border border-gray-800 rounded-2xl overflow-hidden hover:border-neon transition-all group">
-                    <div class="h-48 bg-gradient-to-br from-purple-900 to-black flex items-center justify-center text-6xl font-bold text-gray-700 group-hover:text-neon transition-colors">AD</div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-white mb-1">Addis Drill King</h3>
-                        <p class="text-neon text-sm mb-4">Ethiopian Drill / Rap</p>
-                        <button class="w-full py-2 border border-gray-700 rounded-lg text-sm font-semibold hover:bg-neon hover:text-black hover:border-neon transition-all" data-en="View Profile" data-am="ፕሮፋይል ይመልከቱ">View Profile</button>
-                    </div>
-                </div>
-                <div class="bg-black border border-gray-800 rounded-2xl overflow-hidden hover:border-neon transition-all group">
-                    <div class="h-48 bg-gradient-to-br from-blue-900 to-black flex items-center justify-center text-6xl font-bold text-gray-700 group-hover:text-neon transition-colors">ET</div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-white mb-1">Ethio Trap Star</h3>
-                        <p class="text-neon text-sm mb-4">Trap / Hip-Hop</p>
-                        <button class="w-full py-2 border border-gray-700 rounded-lg text-sm font-semibold hover:bg-neon hover:text-black hover:border-neon transition-all" data-en="View Profile" data-am="ፕሮፋይል ይመልከቱ">View Profile</button>
-                    </div>
-                </div>
-                <div class="bg-black border border-gray-800 rounded-2xl overflow-hidden hover:border-neon transition-all group">
-                    <div class="h-48 bg-gradient-to-br from-red-900 to-black flex items-center justify-center text-6xl font-bold text-gray-700 group-hover:text-neon transition-colors">ZM</div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-white mb-1">Zema Flow Master</h3>
-                        <p class="text-neon text-sm mb-4">Hip-Hop / R&B</p>
-                        <button class="w-full py-2 border border-gray-700 rounded-lg text-sm font-semibold hover:bg-neon hover:text-black hover:border-neon transition-all" data-en="View Profile" data-am="ፕሮፋይል ይመልከቱ">View Profile</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Beat Marketplace Section with Search -->
-    <section id="beats" class="py-16 px-4 bg-black">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
-                <span class="w-2 h-8 bg-neon rounded-full"></span>
-                <span data-en="Beat Marketplace" data-am="የቢት ገበያ">Beat Marketplace</span>
-            </h2>
-            <div class="mb-8">
-                <input type="text" id="beat-search" onkeyup="filterBeats()" placeholder="Search beats by name or producer..." class="w-full px-4 py-3 rounded-lg text-white" data-en-placeholder="Search beats by name or producer..." data-am-placeholder="ቢት በስም ወይም በፕሮዲውሰር ፈልግ...">
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="beat-grid">
-                <div class="beat-item bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden hover:border-neon transition-all">
-                    <div class="aspect-video bg-gradient-to-br from-purple-900 to-black flex items-center justify-center text-4xl">🎹</div>
-                    <div class="p-6">
-                        <h3 class="font-bold text-white text-lg">Addis Drill Beat #1</h3>
-                        <p class="text-sm text-gray-400 mb-3">Producer: BeatMaster ET</p>
-                        <div class="flex gap-2 mb-4 text-xs">
-                            <span class="bg-gray-800 px-2 py-1 rounded">140 BPM</span>
-                            <span class="bg-gray-800 px-2 py-1 rounded">Key: Am</span>
-                            <span class="bg-gray-800 px-2 py-1 rounded">Drill</span>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-neon font-bold text-xl">500 ETB</span>
-                            <button class="px-4 py-2 bg-neon text-black font-bold rounded-lg hover:bg-green-400 transition-all text-sm" data-en="Buy Beat" data-am="ቢት ግዛ">Buy Beat</button>
-                        </div>
-                    </div>
-                </div>
-                <div class="beat-item bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden hover:border-neon transition-all">
-                    <div class="aspect-video bg-gradient-to-br from-blue-900 to-black flex items-center justify-center text-4xl">🎹</div>
-                    <div class="p-6">
-                        <h3 class="font-bold text-white text-lg">Bole Trap Instrumental</h3>
-                        <p class="text-sm text-gray-400 mb-3">Producer: TrapKing</p>
-                        <div class="flex gap-2 mb-4 text-xs">
-                            <span class="bg-gray-800 px-2 py-1 rounded">150 BPM</span>
-                            <span class="bg-gray-800 px-2 py-1 rounded">Key: Cm</span>
-                            <span class="bg-gray-800 px-2 py-1 rounded">Trap</span>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-neon font-bold text-xl">750 ETB</span>
-                            <button class="px-4 py-2 bg-neon text-black font-bold rounded-lg hover:bg-green-400 transition-all text-sm" data-en="Buy Beat" data-am="ቢት ግዛ">Buy Beat</button>
-                        </div>
-                    </div>
-                </div>
-                <div class="beat-item bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden hover:border-neon transition-all">
-                    <div class="aspect-video bg-gradient-to-br from-red-900 to-black flex items-center justify-center text-4xl">🎹</div>
-                    <div class="p-6">
-                        <h3 class="font-bold text-white text-lg">Hip-Hop Classic</h3>
-                        <p class="text-sm text-gray-400 mb-3">Producer: OldSchool</p>
-                        <div class="flex gap-2 mb-4 text-xs">
-                            <span class="bg-gray-800 px-2 py-1 rounded">90 BPM</span>
-                            <span class="bg-gray-800 px-2 py-1 rounded">Key: Gm</span>
-                            <span class="bg-gray-800 px-2 py-1 rounded">Hip-Hop</span>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-neon font-bold text-xl">600 ETB</span>
-                            <button class="px-4 py-2 bg-neon text-black font-bold rounded-lg hover:bg-green-400 transition-all text-sm" data-en="Buy Beat" data-am="ቢት ግዛ">Buy Beat</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Merch Store Section -->
-    <section id="merch" class="py-16 px-4 bg-gray-900/30">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
-                <span class="w-2 h-8 bg-neon rounded-full"></span>
-                <span data-en="Official Merch" data-am="ኦፊሴላዊ ሜርች">Official Merch</span>
-            </h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="bg-black border border-gray-800 rounded-2xl overflow-hidden hover:border-neon transition-all">
-                    <div class="aspect-video bg-gradient-to-br from-green-900 to-black flex items-center justify-center text-6xl">👕</div>
-                    <div class="p-6">
-                        <h3 class="font-bold text-white text-lg">ZemaFlow Hoodie</h3>
-                        <p class="text-sm text-gray-400 mb-3" data-en="Premium cotton hoodie with neon logo." data-am="ከፍተኛ ጥራት ያለው የጥጥ ሁዲ ከኒዮን ሎጎ ጋር።">Premium cotton hoodie with neon logo.</p>
-                        <div class="flex items-center justify-between">
-                            <span class="text-neon font-bold text-xl">1,500 ETB</span>
-                            <button onclick="addToCart('ZemaFlow Hoodie', 1500)" class="px-4 py-2 bg-neon text-black font-bold rounded-lg hover:bg-green-400 transition-all text-sm" data-en="Add to Cart" data-am="ወደ ጋሪ ጨምር">Add to Cart</button>
-                        </div>
-                    </div>
-                </div>
-                <div class="bg-black border border-gray-800 rounded-2xl overflow-hidden hover:border-neon transition-all">
-                    <div class="aspect-video bg-gradient-to-br from-blue-900 to-black flex items-center justify-center text-6xl">🧢</div>
-                    <div class="p-6">
-                        <h3 class="font-bold text-white text-lg">Drill Snapback Cap</h3>
-                        <p class="text-sm text-gray-400 mb-3" data-en="Adjustable cap with embroidered logo." data-am="የሚስተካከል ኮፍያ ከተቀረጸ ሎጎ ጋር።">Adjustable cap with embroidered logo.</p>
-                        <div class="flex items-center justify-between">
-                            <span class="text-neon font-bold text-xl">800 ETB</span>
-                            <button onclick="addToCart('Drill Snapback Cap', 800)" class="px-4 py-2 bg-neon text-black font-bold rounded-lg hover:bg-green-400 transition-all text-sm" data-en="Add to Cart" data-am="ወደ ጋሪ ጨምር">Add to Cart</button>
-                        </div>
-                    </div>
-                </div>
-                <div class="bg-black border border-gray-800 rounded-2xl overflow-hidden hover:border-neon transition-all">
-                    <div class="aspect-video bg-gradient-to-br from-red-900 to-black flex items-center justify-center text-6xl">🎒</div>
-                    <div class="p-6">
-                        <h3 class="font-bold text-white text-lg">Artist Backpack</h3>
-                        <p class="text-sm text-gray-400 mb-3" data-en="Durable backpack for studio and travel." data-am="ለስቱዲዮ እና ጉዞ የሚያገለግል ጠንካራ ቦርሳ።">Durable backpack for studio and travel.</p>
-                        <div class="flex items-center justify-between">
-                            <span class="text-neon font-bold text-xl">2,000 ETB</span>
-                            <button onclick="addToCart('Artist Backpack', 2000)" class="px-4 py-2 bg-neon text-black font-bold rounded-lg hover:bg-green-400 transition-all text-sm" data-en="Add to Cart" data-am="ወደ ጋሪ ጨምር">Add to Cart</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Video Section -->
-    <section id="videos" class="py-16 px-4 bg-black">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
-                <span class="w-2 h-8 bg-neon rounded-full"></span>
-                <span data-en="Latest Music Videos" data-am="የቅርብ ጊዜ የሙዚቃ ቪዲዮዎች">Latest Music Videos</span>
-            </h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden">
-                    <div class="aspect-video">
-                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-                    </div>
-                    <div class="p-4">
-                        <h3 class="font-bold text-white" data-en="Addis Drill Anthem" data-am="አዲስ ድሪል አንተም">Addis Drill Anthem</h3>
-                        <p class="text-sm text-gray-400">Addis Drill King</p>
-                    </div>
-                </div>
-                <div class="bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden">
-                    <div class="aspect-video">
-                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/jfKfPfyJRdk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-                    </div>
-                    <div class="p-4">
-                        <h3 class="font-bold text-white" data-en="Night in Bole" data-am="ሌሊት በቦሌ">Night in Bole</h3>
-                        <p class="text-sm text-gray-400">Ethio Trap Star</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Music Player Section -->
-    <section class="py-16 px-4 bg-gray-900/50">
-        <div class="max-w-4xl mx-auto">
-            <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
-                <span class="w-2 h-8 bg-neon rounded-full"></span>
-                <span data-en="Trending Tracks" data-am="አሁን የሚወደዱ ሙዚቃዎች">Trending Tracks</span>
-            </h2>
-            <div class="bg-black border border-gray-800 rounded-2xl p-6 shadow-2xl">
-                <div class="flex items-center gap-4 mb-6">
-                    <div class="w-16 h-16 bg-gradient-to-br from-neon to-green-900 rounded-lg flex items-center justify-center text-2xl">🎵</div>
-                    <div class="flex-1">
-                        <h3 id="track-title" class="text-lg font-bold text-white">Addis Drill Anthem</h3>
-                        <p id="track-artist" class="text-sm text-gray-400">ZemaFlow Artist</p>
-                    </div>
-                    <button id="play-btn" onclick="togglePlay()" class="w-12 h-12 bg-neon text-black rounded-full flex items-center justify-center hover:bg-green-400 transition-all">
-                        <svg id="play-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                    </button>
-                </div>
-                <div class="flex items-center gap-3 text-xs text-gray-400 mb-4">
-                    <span id="current-time">0:00</span>
-                    <input type="range" id="progress-bar" value="0" max="100" class="w-full" oninput="seekAudio()">
-                    <span id="duration">0:00</span>
-                </div>
-                <audio id="audio-player" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
-            </div>
-            <div class="mt-6 space-y-3">
-                <div onclick="loadTrack('Addis Drill Anthem', 'ZemaFlow Artist', 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3')" class="flex items-center justify-between p-4 bg-gray-900 border border-gray-800 rounded-xl hover:border-neon cursor-pointer transition-all">
-                    <div class="flex items-center gap-3">
-                        <span class="text-neon">▶</span>
-                        <div>
-                            <p class="font-semibold">Addis Drill Anthem</p>
-                            <p class="text-xs text-gray-400">ZemaFlow Artist</p>
-                        </div>
-                    </div>
-                    <span class="text-sm text-gray-400">3:45</span>
-                </div>
-                <div onclick="loadTrack('Night in Bole', 'Ethio Trap Star', 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3')" class="flex items-center justify-between p-4 bg-gray-900 border border-gray-800 rounded-xl hover:border-neon cursor-pointer transition-all">
-                    <div class="flex items-center gap-3">
-                        <span class="text-neon">▶</span>
-                        <div>
-                            <p class="font-semibold">Night in Bole</p>
-                            <p class="text-xs text-gray-400">Ethio Trap Star</p>
-                        </div>
-                    </div>
-                    <span class="text-sm text-gray-400">4:12</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- NEW: Artist/Producer/Audience Registration Form -->
-    <section class="py-16 px-4 bg-black">
-        <div class="max-w-2xl mx-auto">
-            <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
-                <span class="w-2 h-8 bg-neon rounded-full"></span>
-                <span data-en="Join ZemaFlow" data-am="ZemaFlowን ይቀላቀሉ">Join ZemaFlow</span>
-            </h2>
-            <div class="bg-gray-900 border border-gray-800 rounded-2xl p-8">
-                <p class="text-gray-400 mb-6" data-en="Choose your role and start your journey." data-am="ሚናዎን ይምረጡ እና ጉዞዎን ይጀምሩ።">Choose your role and start your journey.</p>
-                
-                <form onsubmit="event.preventDefault(); alert('Registration logic will be handled by the real backend!');">
-                    <!-- NEW: Role Selector -->
-                    <div class="mb-4">
-                        <label class="block text-sm font-medium text-gray-300 mb-2" data-en="I want to join as:" data-am="እንደ ምን መመዝገብ እፈልጋለሁ?">I want to join as:</label>
-                        <select class="w-full px-4 py-2 rounded-lg" required>
-                            <option value="audience" data-en="Audience (Listener/Buyer)" data-am="ተመልካች (አድማጭ/ገዢ)">Audience (Listener/Buyer)</option>
-                            <option value="artist" data-en="Artist (Singer/Rapper)" data-am="አርቲስት (ዘፋኝ/ራፐር)">Artist (Singer/Rapper)</option>
-                            <option value="producer" data-en="Producer (Beatmaker)" data-am="ፕሮዲውሰር (ቢት ሰሪ)">Producer (Beatmaker)</option>
-                        </select>
-                    </div>
-
-                    <div class="mb-4">
-                        <label class="block text-sm font-medium text-gray-300 mb-2" data-en="Stage Name / Username" data-am="የመድረክ ስም / የተጠቃሚ ስም">Stage Name / Username</label>
-                        <input type="text" class="w-full px-4 py-2 rounded-lg" required>
-                    </div>
-                    
-                    <div class="mb-4">
-                        <label class="block text-sm font-medium text-gray-300 mb-2" data-en="Email Address" data-am="የኢሜይል አድራሻ">Email Address</label>
-                        <input type="email" class="w-full px-4 py-2 rounded-lg" required>
-                    </div>
-                    
-                    <div class="mb-4">
-                        <label class="block text-sm font-medium text-gray-300 mb-2" data-en="Password" data-am="የይለፍ ቃል">Password</label>
-                        <input type="password" class="w-full px-4 py-2 rounded-lg" required>
-                    </div>
-                    
-                    <button type="submit" class="w-full py-3 bg-neon text-black font-bold rounded-lg hover:bg-green-400 transition-all" data-en="Create Account" data-am="አካውንት ይክፈቱ">Create Account</button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- VIP Club -->
-    <section class="py-20 px-4 bg-gradient-to-r from-yellow-900/40 via-black to-black border-y border-yellow-900/30">
-        <div class="max-w-4xl mx-auto text-center">
-            <h2 class="text-3xl md:text-4xl font-extrabold mb-6 text-gold" data-en="👑 Join the ZemaFlow VIP Club" data-am="👑 የ ZemaFlow VIP ክለብን ይቀላቀሉ">👑 Join the ZemaFlow VIP Club</h2>
-            <p class="text-lg text-gray-300 mb-10 max-w-2xl mx-auto" data-en="Get early access to new drops, exclusive behind-the-scenes content, direct messaging with artists, and discounts on all merch." data-am="አዳዲስ ሙዚቃዎችን ቀድመው ያግኙ፣ ልዩ ይዘቶችን ይመልከቱ፣ ከአርቲስቶች ጋር በቀጥታ ይገናኙ እና በሁሉም ሜርች ቅናሽ ያግኙ።">Get early access to new drops, exclusive behind-the-scenes content, direct messaging with artists, and discounts on all merch.</p>
-            <button class="px-10 py-4 bg-gold text-black font-extrabold rounded-lg hover:bg-yellow-400 transition-all transform hover:scale-105" data-en="Become a VIP Member" data-am="VIP አባል ይሁኑ">Become a VIP Member</button>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-black py-12 px-4 border-t border-gray-900">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
-            <div class="text-2xl font-extrabold text-neon">ZemaFlow</div>
-            <div class="flex flex-wrap justify-center gap-6 text-sm text-gray-400">
-                <a href="#" class="hover:text-neon" data-en="About" data-am="ስለ እኛ">About</a>
-                <a href="#" class="hover:text-neon" data-en="Contact" data-am="ያግኙን">Contact</a>
-                <a href="#" class="hover:text-neon" data-en="Terms of Service" data-am="የአገልግሎት ውል">Terms of Service</a>
-                <a href="#" class="hover:text-neon" data-en="Privacy Policy" data-am="የግላዊነት ፖሊሲ">Privacy Policy</a>
-            </div>
-        </div>
-        <div class="text-center text-gray-600 text-sm mt-10">© 2024 ZemaFlow. <span data-en="All rights reserved." data-am="መብቱ በህግ የተጠበቀ ነው።">All rights reserved.</span></div>
-    </footer>
-
-    <!-- Cart Modal -->
-    <div id="cart-modal" class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-gray-900 border border-gray-800 rounded-2xl max-w-md w-full p-6">
-            <div class="flex justify-between items-center mb-6">
-                <h3 class="text-2xl font-bold text-neon" data-en="Your Cart" data-am="የእርስዎ ጋሪ">Your Cart</h3>
-                <button onclick="toggleCart()" class="text-gray-400 hover:text-white text-2xl">✕</button>
-            </div>
-            <div id="cart-items" class="space-y-4 mb-6 max-h-64 overflow-y-auto">
-                <p class="text-gray-400 text-center" data-en="Your cart is empty." data-am="ጋሪዎ ባዶ ነው።">Your cart is empty.</p>
-            </div>
-            <div class="border-t border-gray-800 pt-4">
-                <div class="flex justify-between items-center mb-4">
-                    <span class="text-lg font-bold" data-en="Total:" data-am="ጠቅላላ፡">Total:</span>
-                    <span id="cart-total" class="text-2xl font-bold text-neon">0 ETB</span>
-                </div>
-                <button onclick="checkout()" class="w-full py-3 bg-neon text-black font-bold rounded-lg hover:bg-green-400 transition-all" data-en="Checkout" data-am="ክፍያ">Checkout</button>
-            </div>
+    <!-- Chat Display -->
+    <div id="chat-box" class="w-full max-w-md bg-gray-900 border border-gray-700 rounded-xl p-4 h-64 overflow-y-auto space-y-3 mb-6">
+        <div class="bg-gray-800 p-3 rounded-lg">
+            <p class="text-sm">🤖 ሰላም! ማንኛውንም ጥያቄ ጠይቀኝ። እሰማሃለሁ!</p>
         </div>
     </div>
 
+    <!-- Voice Button -->
+    <button onclick="startListening()" id="mic-btn" class="w-24 h-24 bg-yellow-400 rounded-full flex items-center justify-center text-5xl shadow-2xl hover:scale-110 transition-all">
+        🎤
+    </button>
+    <p class="text-gray-500 mt-4 text-sm" id="status-text">Tap mic to speak</p>
+
     <script>
-        // Language Toggle
-        let currentLang = localStorage.getItem('zemaflow-lang') || 'en';
-        function updateLanguage() {
-            document.querySelectorAll('[data-en]').forEach(el => { el.textContent = el.getAttribute('data-' + currentLang); });
-            document.getElementById('lang-btn').textContent = currentLang === 'en' ? 'አማ' : 'EN';
-            localStorage.setItem('zemaflow-lang', currentLang);
-        }
-        function toggleLang() { currentLang = currentLang === 'en' ? 'am' : 'en'; updateLanguage(); }
-        updateLanguage();
+        // ✅ API Key ተካቷል!
+        const API_KEY = 'AQ.Ab8RN6IUFuTHp-Ui_HDPKKpVbODPU--aQekHgATIZfqBkyNEmA';
 
-        // Mobile Menu Toggle
-        function toggleMobileMenu() {
-            document.getElementById('mobile-menu').classList.toggle('hidden');
+        // Voice Recognition Setup
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        let recognition;
+        
+        if (SpeechRecognition) {
+            recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.lang = 'am-ET';
+            
+            recognition.onstart = () => {
+                document.getElementById('mic-btn').classList.add('animate-pulse');
+                document.getElementById('mic-btn').innerHTML = '🔴';
+                document.getElementById('status-text').textContent = 'በመስማት ላይ... (Listening...)';
+            };
+            
+            recognition.onend = () => {
+                document.getElementById('mic-btn').classList.remove('animate-pulse');
+                document.getElementById('mic-btn').innerHTML = '🎤';
+                document.getElementById('status-text').textContent = 'Tap mic to speak';
+            };
+            
+            recognition.onresult = (event) => {
+                const text = event.results[0][0].transcript;
+                addMessage('You', text, 'yellow');
+                processAI(text);
+            };
+            
+            recognition.onerror = (event) => {
+                alert('Mic Error: ' + event.error);
+            };
+        } else {
+            alert('Voice not supported. Try Chrome!');
         }
+        
+        function startListening() {
+            if (recognition) recognition.start();
+        }
+        
+        function addMessage(name, text, color) {
+            const box = document.getElementById('chat-box');
+            const bg = color === 'yellow' ? 'bg-yellow-400 text-black' : 'bg-gray-800 text-white';
+            box.innerHTML += `<div class="${bg} p-3 rounded-lg"><strong>${name}:</strong> ${text}</div>`;
+            box.scrollTop = box.scrollHeight;
+        }
+        
+        async function processAI(userText) {
+            addMessage('AI', '🤔 እያሰብኩ ነው...', 'gray');
+            
+            const prompt = `You are ZemaFlow AI, a helpful assistant for an Ethiopian music marketplace called ZemaFlow. 
+            Answer the following user question concisely and helpfully. You can speak Amharic and English. 
+            If the question is about music, beats, artists, or ZemaFlow, give specific helpful answers.
+            User question: "${userText}"`;
 
-        // Search Logic
-        function filterBeats() {
-            let input = document.getElementById('beat-search').value.toLowerCase();
-            let cards = document.getElementsByClassName('beat-item');
-            for (let i = 0; i < cards.length; i++) {
-                let text = cards[i].innerText.toLowerCase();
-                cards[i].style.display = text.includes(input) ? 'block' : 'none';
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: prompt }] }]
+                    })
+                });
+                
+                const data = await response.json();
+                
+                const box = document.getElementById('chat-box');
+                box.lastElementChild.remove(); 
+                
+                if (data.candidates && data.candidates[0].content) {
+                    const aiReply = data.candidates[0].content.parts[0].text;
+                    addMessage('AI', aiReply, 'gray');
+                    speak(aiReply);
+                } else {
+                    addMessage('AI', 'ይቅርታ፣ ስህተት ተፈጥሯል። እባክህ እንደገና ሞክር።', 'gray');
+                }
+            } catch (error) {
+                const box = document.getElementById('chat-box');
+                box.lastElementChild.remove();
+                addMessage('AI', 'Error connecting to AI. Check API Key!', 'gray');
+                console.error(error);
             }
         }
-
-        // Cart Logic
-        let cart = JSON.parse(localStorage.getItem('zemaflow-cart')) || [];
-        function updateCartUI() {
-            document.getElementById('cart-count').textContent = cart.length;
-            const cartItemsDiv = document.getElementById('cart-items');
-            const cartTotalSpan = document.getElementById('cart-total');
-            if (cart.length === 0) {
-                cartItemsDiv.innerHTML = `<p class="text-gray-400 text-center">${currentLang === 'en' ? 'Your cart is empty.' : 'ጋሪዎ ባዶ ነው።'}</p>`;
-                cartTotalSpan.textContent = '0 ETB';
-                return;
+        
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                const cleanText = text.replace(/[*_#]/g, '');
+                const utterance = new SpeechSynthesisUtterance(cleanText);
+                
+                const voices = window.speechSynthesis.getVoices();
+                const amharicVoice = voices.find(v => v.lang.includes('am'));
+                if (amharicVoice) utterance.voice = amharicVoice;
+                
+                utterance.lang = 'am-ET';
+                utterance.rate = 1;
+                window.speechSynthesis.speak(utterance);
             }
-            let html = '';
-            let total = 0;
-            cart.forEach((item, index) => {
-                total += item.price;
-                html += `<div class="flex justify-between items-center bg-gray-800 p-3 rounded-lg"><div><p class="font-semibold">${item.name}</p><p class="text-sm text-neon">${item.price} ETB</p></div><button onclick="removeFromCart(${index})" class="text-red-500 hover:text-red-400">🗑️</button></div>`;
-            });
-            cartItemsDiv.innerHTML = html;
-            cartTotalSpan.textContent = `${total.toLocaleString()} ETB`;
-            localStorage.setItem('zemaflow-cart', JSON.stringify(cart));
         }
-        function addToCart(name, price) { cart.push({ name, price }); updateCartUI(); alert(`${name} added to cart!`); }
-        function removeFromCart(index) { cart.splice(index, 1); updateCartUI(); }
-        function toggleCart() { document.getElementById('cart-modal').classList.toggle('hidden'); }
-        function checkout() { alert(currentLang === 'en' ? 'Checkout feature coming soon!' : 'የክፍያ ባህሪ በቅርቡ ይመጣል!'); }
-        updateCartUI();
-
-        // Audio Player Logic
-        const audio = document.getElementById('audio-player');
-        const playIcon = document.getElementById('play-icon');
-        const progressBar = document.getElementById('progress-bar');
-        const currentTimeEl = document.getElementById('current-time');
-        const durationEl = document.getElementById('duration');
-        function togglePlay() {
-            if (audio.paused) { audio.play(); playIcon.innerHTML = '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>'; } 
-            else { audio.pause(); playIcon.innerHTML = '<polygon points="5 3 19 12 5 21 5 3"></polygon>'; }
-        }
-        function loadTrack(title, artist, src) {
-            document.getElementById('track-title').textContent = title;
-            document.getElementById('track-artist').textContent = artist;
-            audio.src = src; audio.play();
-            playIcon.innerHTML = '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>';
-        }
-        audio.addEventListener('timeupdate', () => {
-            if (audio.duration) {
-                progressBar.value = (audio.currentTime / audio.duration) * 100;
-                currentTimeEl.textContent = formatTime(audio.currentTime);
-                durationEl.textContent = formatTime(audio.duration);
-            }
-        });
-        function seekAudio() { audio.currentTime = (progressBar.value / 100) * audio.duration; }
-        function formatTime(seconds) { const m = Math.floor(seconds / 60); const s = Math.floor(seconds % 60); return `${m}:${s < 10 ? '0' : ''}${s}`; }
     </script>
 </body>
 </html>
